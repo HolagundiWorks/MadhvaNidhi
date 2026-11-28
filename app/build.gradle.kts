@@ -13,6 +13,16 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
+        // Panchanga API base URL, for example https://panchanga.example.org. Empty disables API data.
+        val panchangaApiUrl = providers.gradleProperty("MADHVANIDHI_PANCHANGA_API_URL").orElse("").get()
+        require(panchangaApiUrl.isEmpty() || panchangaApiUrl.startsWith("https://")) {
+            "MADHVANIDHI_PANCHANGA_API_URL must use https"
+        }
+        buildConfigField("String", "PANCHANGA_API_URL", "\"${panchangaApiUrl.replace("\"", "")}\"")
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     val uploadStoreFile = providers.gradleProperty("MADHVANIDHI_UPLOAD_STORE_FILE")
@@ -79,4 +89,5 @@ dependencies {
     implementation("androidx.security:security-crypto:1.1.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20231013")
 }

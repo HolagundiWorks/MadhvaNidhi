@@ -7,6 +7,7 @@ import android.widget.ArrayAdapter
 import android.widget.Spinner
 import android.widget.TextView
 import com.paperdesk.launcher.R
+import com.paperdesk.launcher.data.PanchangaTradition
 import com.paperdesk.launcher.data.PanchangaTraditions
 import com.paperdesk.launcher.data.SettingsStore
 
@@ -45,15 +46,21 @@ object SettingsScreenBinder {
                 override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                     val tradition = PanchangaTraditions.all[position]
                     if (!binding) settings.setPanchangaTradition(tradition.id)
-                    hint.setText(if (tradition.liveDailyData) R.string.settings_panchanga_live else R.string.settings_panchanga_reference)
+                    hint.setText(panchangaHint(tradition))
                 }
             }
         }
-        hint.setText(if (PanchangaTraditions.find(selected).liveDailyData) R.string.settings_panchanga_live else R.string.settings_panchanga_reference)
+        hint.setText(panchangaHint(PanchangaTraditions.find(selected)))
         root.findViewById<TextView>(R.id.settingsVersion).text = context.getString(
             R.string.settings_version,
             context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.0.0"
         )
         root.post { binding = false }
+    }
+
+    private fun panchangaHint(tradition: PanchangaTradition): Int = when {
+        tradition.liveDailyData -> R.string.settings_panchanga_live
+        tradition.apiDailyData -> R.string.settings_panchanga_api
+        else -> R.string.settings_panchanga_reference
     }
 }
