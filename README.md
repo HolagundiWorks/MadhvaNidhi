@@ -24,8 +24,9 @@ The in-app Settings screen selects:
 - Sri Raghavendra Swamy Matha (Mantralaya)
 - Sri Uttaradi Matha
 - all eight Udupi Sri Krishna Mathas: Palimaru, Adamaru, Krishnapura, Puttige, Shirur, Sodhe, Kaniyooru and Pejavara
+- Sri Sringeri Sharada Peetham
 
-The selected Veda controls Sandhyavandana content. The selected Matha labels the Panchanga tradition throughout the app. Sri Raghavendra Swamy Matha uses its official daily page when reachable; other choices currently use the bundled local Chandramana calculation and are explicitly labelled as local calculation until an official machine-readable feed is available.
+The selected Veda controls Sandhyavandana content. The selected Matha labels the Panchanga tradition throughout the app. Sri Raghavendra Swamy Matha uses its official daily page when reachable; Sri Sringeri Sharada Peetham reads its published 2026–27 days from the Panchanga API when the build sets an API address, labelled as published and pending review. The other choices currently use the bundled local Chandramana calculation and are explicitly labelled as local calculation until an official machine-readable feed is available.
 
 ## Catalogue quality
 
@@ -43,6 +44,12 @@ Requires JDK 17 and Android SDK. The local SDK path belongs in `local.properties
 
 ```powershell
 .\gradlew.bat testDebugUnitTest assembleDebug bundleRelease
+```
+
+Set the Panchanga API address with a Gradle property, for example in `~/.gradle/gradle.properties`. It must use HTTPS. Without it, Sringeri days fall back to the local calculation.
+
+```properties
+MADHVANIDHI_PANCHANGA_API_URL=https://panchanga.example.org
 ```
 
 Install a development build:

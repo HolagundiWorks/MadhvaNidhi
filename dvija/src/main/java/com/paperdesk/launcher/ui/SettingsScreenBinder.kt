@@ -73,7 +73,12 @@ object SettingsScreenBinder {
         MaterialChoices.wrapLabel(root.findViewById(R.id.settingsVeda))
         val hint = root.findViewById<TextView>(R.id.settingsPanchangaHint)
         fun showHint(index: Int) {
-            hint.setText(if (PanchangaTraditions.all[index].liveDailyData) R.string.settings_panchanga_live else R.string.settings_panchanga_reference)
+            val tradition = PanchangaTraditions.all[index]
+            hint.setText(when {
+                tradition.liveDailyData -> R.string.settings_panchanga_live
+                tradition.apiDailyData -> R.string.settings_panchanga_api
+                else -> R.string.settings_panchanga_reference
+            })
         }
         val selected = PanchangaTraditions.all.indexOfFirst { it.id == settings.panchangaTradition() }.coerceAtLeast(0)
         MaterialChoices.bind(root.findViewById(R.id.settingsPanchanga), PanchangaTraditions.all.map { it.kn }, selected) {

@@ -1,6 +1,7 @@
 package com.paperdesk.launcher.data
 
 import android.content.Context
+import com.paperdesk.launcher.BuildConfig
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -28,6 +29,10 @@ data class PanchangaDay(
 object PanchangaStore {
     private const val PREFS = "paperdesk_panchanga"
     private const val SRS = "https://srsmatha.org/panchanga.php?pdate="
+    private const val FETCH_RETRY_COOLDOWN_MS = 5 * 60 * 1000L
+    /** Panchanga API base URL, set with the MADHVANIDHI_PANCHANGA_API_URL Gradle property. */
+    private val API_BASE: String = BuildConfig.PANCHANGA_API_URL.trimEnd('/')
+    private val failedApiFetchAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
 
     /** Hot in-memory cache so Sankalpa / dashboard / desk do not re-hit disk/network. */
     private val memory = object : LinkedHashMap<String, PanchangaDay>(16, 0.75f, true) {
@@ -43,6 +48,19 @@ object PanchangaStore {
         cached(context, date, tradition.id)?.let {
             synchronized(memory) { memory[memKey] = it }
             return it
+        }
+        if (tradition.apiDailyData && API_BASE.isNotBlank()) {
+            val lastFail = failedApiFetchAt[memKey] ?: 0L
+            if (System.currentTimeMillis() - lastFail >= FETCH_RETRY_COOLDOWN_MS) {
+                val published = fetchApi(tradition.id, date)?.copy(source = "${tradition.kn} · ಪ್ರಕಟಿತ")
+                if (published != null) {
+                    failedApiFetchAt.remove(memKey)
+                    save(context, published, tradition.id)
+                    synchronized(memory) { memory[memKey] = published }
+                    return published
+                }
+                failedApiFetchAt[memKey] = System.currentTimeMillis()
+            }
         }
         if (tradition.liveDailyData) {
             fetchSrs(date)?.copy(source = "${tradition.kn} · ಅಧಿಕೃತ")?.let {
@@ -118,6 +136,37 @@ object PanchangaStore {
             .edit()
             .putString("json_v2_${tradition}_${day.date}", obj.toString())
             .apply()
+    }
+
+    fun apiUrl(base: String, institution: String, date: String): String =
+        "${base.trimEnd('/')}/v1/institutions/$institution/days/$date"
+
+    private fun fetchApi(institution: String, date: String): PanchangaDay? {
+        var conn: HttpURLConnection? = null
+        return try {
+            conn = URL(apiUrl(API_BASE, institution, date)).openConnection() as HttpURLConnection
+            conn.connectTimeout = 12000
+            conn.readTimeout = 15000
+            conn.setRequestProperty("Accept", "application/json")
+            conn.setRequestProperty("User-Agent", "MadhvaNidhi/1.0")
+            if (conn.responseCode != 200) return null
+            parseApi(conn.inputStream.bufferedReader().use { it.readText() }, date)
+        } catch (_: Exception) {
+            null
+        } finally {
+            conn?.disconnect()
+        }
+    }
+
+    /**
+     * Reads one Panchanga API institution day. The API uses this store's own field names and
+     * uppercase tokens. A day for another date or without a tithi is rejected, so the caller
+     * falls back to the local calculation.
+     */
+    fun parseApi(json: String, date: String): PanchangaDay? {
+        val day = parseJson(json) ?: return null
+        if (day.date != date || day.tithi.isBlank() || day.masa.isBlank()) return null
+        return day
     }
 
     private fun fetchSrs(date: String): PanchangaDay? {
