@@ -7,6 +7,8 @@ import com.paperdesk.launcher.DeskTheme
 import com.paperdesk.launcher.R
 import com.paperdesk.launcher.data.IndicScript
 import com.paperdesk.launcher.data.OsLang
+import com.paperdesk.launcher.data.PanchangaTradition
+import com.paperdesk.launcher.data.PanchangaTraditions
 import com.paperdesk.launcher.data.SettingsStore
 
 object SettingsScreenBinder {
@@ -47,9 +49,27 @@ object SettingsScreenBinder {
                 }
             }
         }
+        root.findViewById<com.google.android.material.textfield.MaterialAutoCompleteTextView>(R.id.settingsPanchanga)?.let { picker ->
+            val hint = root.findViewById<TextView>(R.id.settingsPanchangaHint)
+            val traditions = PanchangaTraditions.all
+            val selected = traditions.indexOfFirst { it.id == settings.panchangaTradition() }.coerceAtLeast(0)
+            MaterialChoices.bind(picker, traditions.map { it.kn }, selected) { index ->
+                settings.setPanchangaTradition(traditions[index].id)
+                hint?.setText(panchangaHint(traditions[index]))
+            }
+            MaterialChoices.wrapLabel(picker)
+            hint?.setText(panchangaHint(traditions[selected]))
+        }
         root.findViewById<TextView>(R.id.settingsVersion).text = context.getString(
             R.string.settings_version,
             context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.0.0"
         )
+    }
+
+    /** What the chosen tradition's daily values come from: the official page, the Panchanga API, or local calculation. */
+    private fun panchangaHint(tradition: PanchangaTradition): Int = when {
+        tradition.liveDailyData -> R.string.settings_panchanga_live
+        tradition.apiDailyData -> R.string.settings_panchanga_api
+        else -> R.string.settings_panchanga_reference
     }
 }
