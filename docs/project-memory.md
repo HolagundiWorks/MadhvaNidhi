@@ -32,7 +32,7 @@ Updated 17 November 2026 (Asia/Calcutta). This is the current implementation sum
 - Grantha tabs: Stotra, Suktas, Mantras, Namavali, Wiki. Songs are outside Grantha. The native Wiki was added in `3b6b8d9`; it is no longer only a planned web page.
 - Bhakti Sangeeta: Dasara Padagalu, Suladhi, Ugabhoga, Favorites; additional explicitly classified song groups can use Other Songs. Legacy playlist links redirect to Favorites. Title search opens the landscape reader directly; stars work in lists and reader, persist per profile and participate in encrypted profile backups.
 - Samskruti tabs: Rangavalli, Recipes/Naivedya.
-- Settings tabs: UI Settings, Dashboard, Users, Backup, Legal. Veda Shakha and Panchanga Parampara are under Users / practice preferences. Dashboard japa targets and shortcuts are configured in Settings; dashboard cards do not mutate practice counts.
+- Settings tabs on Android: UI Settings, Backup, Legal (Dashboard and Users moved to Madhva Dvija). Panchanga Parampara is a picker in UI Settings (`settingsPanchanga`, mockup `#settings-panchanga`); Veda Shakha lives in Madhva Dvija. The mockup still shows the pre-split Dashboard and Users tabs. Dashboard cards do not mutate practice counts.
 
 ## Practice and dashboard
 

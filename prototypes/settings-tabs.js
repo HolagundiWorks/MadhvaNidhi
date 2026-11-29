@@ -159,3 +159,30 @@ window.consumeSettingsBack = consumeSettingsBack;
     host.append(label);
   });
 })();
+
+// Panchanga tradition (UI Settings). Mirrors Android SettingsScreenBinder: the saved id is the
+// PanchangaTraditions id, and the hint says where the daily values come from.
+(() => {
+  const select = document.getElementById('settings-panchanga');
+  const hint = document.getElementById('settings-panchanga-hint');
+  if (!select || !hint) return;
+  const key = 'madhvanidhi-panchanga-tradition';
+  const hints = {
+    live: 'ಅಧಿಕೃತ ದೈನಂದಿನ ಮಾಹಿತಿ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಲಭ್ಯವಿದೆ. ಅದು ಲಭ್ಯವಿಲ್ಲದಿದ್ದರೆ ಸ್ಥಳೀಯ ಗಣನೆಯನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.',
+    api: 'ಪಂಚಾಂಗ API ಮೂಲಕ ಪ್ರಕಟಿತ ದೈನಂದಿನ ಮಾಹಿತಿ ಲಭ್ಯವಿದೆ (ಪರಿಶೀಲನೆ ಬಾಕಿ ಇದೆ). ಅದು ಲಭ್ಯವಿಲ್ಲದಿದ್ದರೆ ಸ್ಥಳೀಯ ಗಣನೆಯನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.',
+    local: 'ಆಯ್ಕೆಮಾಡಿದ ಪರಂಪರೆಗೆ ಅಧಿಕೃತ ದೈನಂದಿನ ಮಾಹಿತಿ ಲಭ್ಯವಾಗುವವರೆಗೆ ಮೌಲ್ಯಗಳನ್ನು ಸ್ಥಳೀಯ ಗಣನೆ ಎಂದು ಸ್ಪಷ್ಟವಾಗಿ ತೋರಿಸಲಾಗುತ್ತದೆ.'
+  };
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved && [...select.options].some(option => option.value === saved)) select.value = saved;
+  } catch {}
+  function showHint() {
+    const source = select.selectedOptions[0]?.dataset.source || 'local';
+    hint.textContent = hints[source] || hints.local;
+  }
+  select.addEventListener('change', () => {
+    showHint();
+    try { localStorage.setItem(key, select.value); } catch {}
+  });
+  showHint();
+})();
