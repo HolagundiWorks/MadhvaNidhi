@@ -24,8 +24,10 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
-        // Panchanga API base URL, for example https://panchanga.example.org. Empty disables API data.
-        val panchangaApiUrl = providers.gradleProperty("MADHVANIDHI_PANCHANGA_API_URL").orElse("").get()
+        // Panchanga API base URL. Defaults to the deployed service; set the Gradle property
+        // MADHVANIDHI_PANCHANGA_API_URL to override it, or to an empty value to build without API data.
+        val panchangaApiUrl = providers.gradleProperty("MADHVANIDHI_PANCHANGA_API_URL")
+            .orElse("https://panchanga-api.onrender.com").get()
         require(panchangaApiUrl.isEmpty() || panchangaApiUrl.startsWith("https://")) {
             "MADHVANIDHI_PANCHANGA_API_URL must use https"
         }
