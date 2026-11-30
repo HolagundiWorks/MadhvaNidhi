@@ -568,3 +568,7 @@ input:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* Settings → Backup (favourites) */
+.settings-backup [data-favorites-count] { margin: var(--cds-spacing-03, 0.5rem) 0 var(--cds-spacing-05, 1rem); }
+.settings-backup + .settings-backup { margin-top: var(--cds-spacing-07, 2rem); }

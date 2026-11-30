@@ -741,19 +741,7 @@
   }
 
   function bindUserVault() {
-    window.madhvaUserVault?.bindProfile({
-      form: byId('user-form'),
-      fields: byId('user-profile-fields'),
-      editBtn: byId('user-edit-btn'),
-      saveBtn: byId('user-save-btn'),
-      cancelBtn: byId('user-cancel-btn'),
-      status: byId('user-vault-status'),
-      passphrase: byId('user-backup-passphrase'),
-      passphraseConfirm: byId('user-backup-passphrase-confirm'),
-      backupBtn: byId('user-backup-btn'),
-      restoreBtn: byId('user-restore-btn'),
-      fileInput: byId('user-restore-file')
-    });
+    // Profiles moved to Madhva Dvija; Settings → Backup is favourites-backup.js. Only the language select is bound here.
     window.madhvaUserVault?.bindLanguageSelect(byId('settings-lang'));
   }
 

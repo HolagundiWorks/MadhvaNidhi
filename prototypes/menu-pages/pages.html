@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../ibm-plex.css">
 <link rel="stylesheet" href="./carbon-theme.css">
 <link rel="stylesheet" href="../carbon-app.css?v=tabs-equal-left">
-<link rel="stylesheet" href="./pages.css?v=portrait-1">
+<link rel="stylesheet" href="./pages.css?v=favourites-backup-1">
 <script src="./theme.js"></script>
 <body>
 <div id="app">
@@ -437,26 +437,39 @@ Catalogue-backed namavali reader.</p>
               <p class="cds--form__helper-text">Applies to preview audio. Android controls device media volume.</p>
             </div>
 </form></div>
-<div class="panel" role="tabpanel" id="settings-panel-backup" aria-labelledby="settings-tab-backup" hidden><p class="cds--form__helper-text">Passphrase protects the portable file. Local copy stays AES-GCM encrypted on device.</p>
-              <form class="cds--form" id="user-vault-form" autocomplete="off" onsubmit="return false;">
-                <div class="cds--form-item">
-                  <label class="cds--label" for="user-backup-passphrase">Backup passphrase · ಬ್ಯಾಕಪ್ ಪಾಸ್‌ಫ್ರೇಸ್</label>
-                  <div class="cds--text-input-wrapper">
-                    <input class="cds--text-input" type="password" id="user-backup-passphrase" name="passphrase" autocomplete="new-password" minlength="4" placeholder="Min 4 characters">
-                  </div>
-                </div>
-                <div class="cds--form-item">
-                  <label class="cds--label" for="user-backup-passphrase-confirm">Confirm passphrase · ದೃಢೀಕರಿಸಿ</label>
-                  <div class="cds--text-input-wrapper">
-                    <input class="cds--text-input" type="password" id="user-backup-passphrase-confirm" name="passphraseConfirm" autocomplete="new-password" minlength="4" placeholder="Re-enter passphrase">
-                  </div>
-                </div>
-              </form>
-              <div class="cds--btn-set user-vault-actions">
-                <button type="button" class="cds--btn cds--btn--primary" id="user-backup-btn">Create backup file</button>
-                <button type="button" class="cds--btn cds--btn--ghost" id="user-restore-btn">Restore from file</button>
-                <input type="file" id="user-restore-file" accept=".mnbackup,application/json" hidden>
-              </div></div>
+<div class="panel" role="tabpanel" id="settings-panel-backup" aria-labelledby="settings-tab-backup" hidden>
+  <section class="settings-backup" data-favorites-backup>
+    <h3 class="cds--heading-03">Favourites · ಮೆಚ್ಚಿನವು</h3>
+    <p class="cds--form__helper-text">Back up your favourite songs to a passphrase-protected file, the same format as the Android app. Restore adds the favourites in the file to this device. Profiles are not part of the Madhva Nidhi backup; they moved to Madhva Dvija.</p>
+    <p class="cds--body-compact-01" data-favorites-count></p>
+    <form class="cds--form" id="favorites-backup-form" autocomplete="off" onsubmit="return false;">
+      <div class="cds--form-item">
+        <label class="cds--label" for="favorites-backup-passphrase">Backup passphrase · ಬ್ಯಾಕಪ್ ಪಾಸ್‌ಫ್ರೇಸ್</label>
+        <div class="cds--text-input-wrapper">
+          <input class="cds--text-input" type="password" id="favorites-backup-passphrase" autocomplete="new-password" minlength="4" placeholder="Min 4 characters">
+        </div>
+      </div>
+      <div class="cds--form-item">
+        <label class="cds--label" for="favorites-backup-passphrase-confirm">Confirm passphrase · ದೃಢೀಕರಿಸಿ</label>
+        <div class="cds--text-input-wrapper">
+          <input class="cds--text-input" type="password" id="favorites-backup-passphrase-confirm" autocomplete="new-password" minlength="4" placeholder="Needed for backup, not for restore">
+        </div>
+      </div>
+    </form>
+    <div class="cds--btn-set">
+      <button type="button" class="cds--btn cds--btn--primary" id="favorites-backup-btn">Back up favourites</button>
+      <button type="button" class="cds--btn cds--btn--ghost" id="favorites-restore-btn">Restore favourites from backup</button>
+      <input type="file" id="favorites-restore-file" accept=".mnprofiles,application/octet-stream" hidden>
+    </div>
+    <p class="cds--form__helper-text" id="favorites-backup-status" role="status" aria-live="polite"></p>
+  </section>
+  <section class="settings-backup">
+    <h3 class="cds--heading-03">Practice data for Madhva Dvija</h3>
+    <p class="cds--form__helper-text">Practice records belong to Madhva Dvija. On Android this shares an encrypted, passphrase-protected file of earlier practice records to import there.</p>
+    <button type="button" class="cds--btn cds--btn--tertiary" id="practice-export-btn">ಅಭ್ಯಾಸ ದತ್ತಾಂಶ ರಫ್ತು (ಮಾಧ್ವ ದ್ವಿಜ)</button>
+    <p class="cds--form__helper-text" id="practice-export-status" role="status" aria-live="polite"></p>
+  </section>
+</div>
 <div class="panel" role="tabpanel" id="settings-panel-legal" aria-labelledby="settings-tab-legal" hidden>
   <h2 class="hub-title">ಕಾನೂನು · Legal</h2>
   <article class="cds--tile" style="margin-bottom: var(--cds-spacing-05);">
@@ -473,7 +486,6 @@ Catalogue-backed namavali reader.</p>
   </article>
   <p class="cds--label-01">ಹೊಸಪೇಟೆಯಲ್ಲಿ ಪ್ರೀತಿಯಿಂದ ನಿರ್ಮಿಸಲಾಗಿದೆ</p>
 </div>
-<p class="user-vault-status" id="user-vault-status" role="status" aria-live="polite"></p>
 </section>
   </div>
 
@@ -508,14 +520,15 @@ Catalogue-backed namavali reader.</p>
 </div>
 <script src="../puja-workflow.js"></script>
 <script src="../samskruti-tabs.js"></script>
-<script src="../songs-browser.js?v=favorites"></script>
+<script src="../songs-browser.js?v=favorites-2"></script>
 <script src="../sangeeta-tabs.js"></script>
 <script src="../grantha-tabs.js"></script>
-<script src="../settings-tabs.js?v=settings-split-6"></script>
+<script src="../settings-tabs.js?v=settings-split-7"></script>
+<script src="../favorites-backup.js?v=favourites-2"></script>
 <script src="../user-vault.js"></script>
 <script src="../practice-day.js"></script>
 <script src="../japa-session.js"></script>
-<script src="./pages.js?v=settings-split-2"></script>
+<script src="./pages.js?v=settings-split-3"></script>
 <script src="../reader-text-size.js"></script>
 </body>
 </html>

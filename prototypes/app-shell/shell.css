@@ -1010,3 +1010,7 @@ html { font-size: calc(16px * var(--device-font-scale, 1)); }
 .lin-node { cursor: pointer; outline: none; }
 .lin-node:focus-visible circle { stroke: var(--cds-focus, #fff); stroke-width: 3; }
 .lineage-detail { margin-top: var(--cds-spacing-04); padding: var(--cds-spacing-04); background: var(--cds-layer-01); }
+
+/* Settings → Backup (favourites) */
+.settings-backup [data-favorites-count] { margin: var(--cds-spacing-03, 0.5rem) 0 var(--cds-spacing-05, 1rem); }
+.settings-backup + .settings-backup { margin-top: var(--cds-spacing-07, 2rem); }

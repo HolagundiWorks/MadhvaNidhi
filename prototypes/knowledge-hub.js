@@ -1,4 +1,4 @@
-/* MadhvaNidhi knowledge hub mockup: Wiki, Notifications, Achievements, sharing posters.
+/* MadhvaNidhi knowledge hub mockup: Wiki and Notifications (Achievements moved to Madhva Dvija).
  * Mockup only. Data lives in prototypes/knowledge/*.json. Viewer-local state uses localStorage in try/catch.
  * Content marked "pending" is structure, not verified fact. */
 (function () {
@@ -155,7 +155,7 @@
   /* ---------- Notifications ---------- */
   const notifyRoot = document.querySelector('[data-notify-root]');
   const NOTIFY_DEFAULTS = {
-    master: true, quietStart: '22:00', quietEnd: '05:30', triviaFrequency: 'weekly', achievements: true, sharingPrompts: true,
+    master: true, quietStart: '22:00', quietEnd: '05:30', triviaFrequency: 'weekly', sharingPrompts: true,
     categories: { pratah: true, madhyahnika: true, sayam: true, gayatri: true, japa: false, stotra: false, observances: true, trivia: false }
   };
   const NOTIFY_ROWS = [
@@ -166,7 +166,6 @@
   ];
   const NOTIFY_HISTORY_DEMO = [
     'Demo · Pratah Sandhyavandana reminder · 06:00',
-    'Demo · Achievement unlocked: 25-day Sandhyavandana · yesterday',
     'Demo · Trivia: Guru Parampara fact (linked to wiki) · last week'
   ];
 
@@ -199,7 +198,6 @@
           <input class="cds--text-input" type="time" id="notify-qs" data-notify-select="quietStart" value="${esc(s.quietStart)}" ${!s.master ? 'disabled' : ''}></div>
         <div class="cds--form-item"><label class="cds--label" for="notify-qe">Quiet hours end</label>
           <input class="cds--text-input" type="time" id="notify-qe" data-notify-select="quietEnd" value="${esc(s.quietEnd)}" ${!s.master ? 'disabled' : ''}></div>
-        ${toggle('achievements', 'Achievement notifications', s.achievements, !s.master)}
         ${toggle('sharingPrompts', 'Sharing prompts', s.sharingPrompts, !s.master)}
       </div>
       <div class="cds--tile">
@@ -212,145 +210,12 @@
     const next = loadNotify();
     notifyRoot.querySelectorAll('[data-notify]').forEach(el => {
       const id = el.dataset.notify;
-      if (id === 'master' || id === 'achievements' || id === 'sharingPrompts') next[id] = el.checked;
+      if (id === 'master' || id === 'sharingPrompts') next[id] = el.checked;
       else next.categories[id] = el.checked;
     });
     notifyRoot.querySelectorAll('[data-notify-select]').forEach(el => { next[el.dataset.notifySelect] = el.value; });
     store.set(KEY_NOTIFY, next);
     renderNotify();
-  }
-
-  /* ---------- Achievements and posters ---------- */
-  const achieveRoot = document.querySelector('[data-achieve-root]');
-  let achieve = null;
-  let selectedAchievement = null;
-
-  async function loadAchieve() {
-    if (achieve) return achieve;
-    achieve = await (await fetch('../knowledge/achievements.json')).json();
-    return achieve;
-  }
-
-  function earnedList() {
-    const d = achieve.demo;
-    const out = [];
-    for (const series of achieve.series) {
-      if (series.kind === 'daily') {
-        out.push({ key: series.id, label: series.title_en, value: 1, number: '1', message: series.message_en, category: series.category, earned: true });
-      } else if (series.kind === 'streak') {
-        for (const m of series.milestones) out.push({ key: `${series.id}-${m}`, label: `${m}-day streak`, value: d.sandhya_streak_days, target: m, number: String(m), message: series.message_template.replace('{n}', m), category: series.category, earned: d.sandhya_streak_days >= m });
-      } else if (series.kind === 'cumulative') {
-        const total = series.id === 'gayatri-japa' ? d.gayatri_cumulative : d.japa_cumulative;
-        for (const m of series.milestones) out.push({ key: `${series.id}-${m}`, label: `${fmt(m)} Japa`, value: total, target: m, number: fmt(m), message: series.message_template.replace('{n}', fmt(m)), category: series.category, earned: total >= m, configure: series.status === 'configure' });
-      }
-    }
-    return out;
-  }
-
-  function posterSVG(model, format) {
-    const W = 1080, H = format === 'portrait' ? 1350 : 1080;
-    const cx = W / 2;
-    const fy = H * 0.27;
-    const petals = Array.from({ length: 8 }, (_, i) => `<ellipse cx="${cx}" cy="${fy - 70}" rx="30" ry="70" fill="none" stroke="${ACCENT}" stroke-width="4" transform="rotate(${i * 45} ${cx} ${fy})"/>`).join('');
-    const lines = (text, size, max) => {
-      const words = String(text).split(' ');
-      const rows = []; let cur = '';
-      for (const w of words) { const next = cur ? cur + ' ' + w : w; if (next.length > max) { rows.push(cur); cur = w; } else cur = next; }
-      if (cur) rows.push(cur);
-      return rows.map((r, i) => `<text x="${cx}" y="${0}" dy="${i * size * 1.35}" font-size="${size}" text-anchor="middle" fill="#F4F4F4">${esc(r)}</text>`);
-    };
-    const place = (rows, y) => rows.map(r => r.replace('y="0"', `y="${y}"`)).join('');
-    const category = esc(model.label || '');
-    const msgRows = lines(model.message, 48, 34);
-    const topY = H * 0.62;
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="IBM Plex Sans, system-ui, sans-serif">
-      <rect width="${W}" height="${H}" fill="#161616"/>
-      <rect x="60" y="60" width="${W - 120}" height="${H - 120}" fill="none" stroke="#393939" stroke-width="2"/>
-      <g>${petals}<circle cx="${cx}" cy="${fy}" r="18" fill="${ACCENT}"/></g>
-      <text x="${cx}" y="${H * 0.1}" font-size="34" text-anchor="middle" fill="#C6C6C6" letter-spacing="6">MADHVANIDHI</text>
-      <text x="${cx}" y="${H * 0.47}" font-size="34" text-anchor="middle" fill="#C6C6C6">${category}</text>
-      <text x="${cx}" y="${H * 0.55 + 40}" font-size="${model.number.length > 6 ? 118 : 170}" font-weight="600" text-anchor="middle" fill="${ACCENT}">${esc(model.number)}</text>
-      ${place(msgRows, topY + 80)}
-      ${model.date ? `<text x="${cx}" y="${H - 150}" font-size="30" text-anchor="middle" fill="#C6C6C6">${esc(model.date)}</text>` : ''}
-      <text x="${cx}" y="${H - 100}" font-size="26" text-anchor="middle" fill="#8D8D8D">Made with MadhvaNidhi</text>
-    </svg>`;
-  }
-
-  function promoSVG(format) {
-    return posterSVG({ label: 'MadhvaNidhi', number: 'ನಿತ್ಯ', message: 'Sandhyavandana, Japa, stotra and Madhva Sampradaya knowledge in one app. Offline and private.', date: '' }, format);
-  }
-
-  function svgToPng(svg, size) {
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = size.w; canvas.height = size.h;
-        canvas.getContext('2d').drawImage(img, 0, 0, size.w, size.h);
-        canvas.toBlob(b => (b ? resolve(b) : reject(new Error('png failed'))), 'image/png');
-      };
-      img.onerror = reject;
-      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    });
-  }
-
-  function renderAchieve() {
-    if (!achieveRoot || !achieve) return;
-    const list = earnedList();
-    const demo = achieve.demo;
-    const tiles = list.map(m => {
-      const pct = m.target ? Math.min(100, Math.round(m.value / m.target * 100)) : 100;
-      return `<li class="achieve-row">
-        <button type="button" class="cds--tile achieve-tile" data-achieve="${esc(m.key)}" ${m.earned ? '' : 'disabled'}>
-          <span class="cds--body-compact-01">${esc(m.label)}${m.configure ? ' · configure' : ''}</span>
-          <span class="cds--label-01">${m.earned ? 'Earned' : 'Progress ' + pct + '%'}</span>
-          <div class="achieve-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(m.label)} progress"><span style="width:${pct}%"></span></div>
-        </button></li>`;
-    }).join('');
-    const preview = selectedAchievement ? list.find(m => m.key === selectedAchievement) : null;
-    achieveRoot.innerHTML = `
-      <p class="cds--label-01">Demo progress: ${demo.sandhya_streak_days}-day streak · ${fmt(demo.gayatri_cumulative)} Gayatri · ${fmt(demo.japa_cumulative)} Japa. Each milestone is awarded once.</p>
-      <ul class="achieve-list">${tiles}</ul>
-      <section class="cds--tile" aria-live="polite">
-        <h3 class="cds--heading-03">Poster preview</h3>
-        ${preview ? `
-          <img class="achieve-preview" alt="Poster for ${esc(preview.label)}" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(posterSVG({ label: preview.category === 'sandhya' ? 'Sandhyavandana' : preview.category === 'gayatri' ? 'Gayatri Japa' : 'Japa', number: preview.number, message: preview.message, date: 'Demo date' }, 'square'))}">
-          <div class="wiki-toolbar">
-            <button type="button" class="cds--btn cds--btn--primary" data-achieve-share="${esc(preview.key)}">Share</button>
-            <button type="button" class="cds--btn cds--btn--secondary" data-achieve-save="${esc(preview.key)}">Save image</button>
-            <button type="button" class="cds--btn cds--btn--ghost" data-achieve-dismiss>Dismiss</button>
-          </div>` : '<p class="cds--body-01">Select an earned milestone to preview its poster. Nothing is shared until you press Share.</p>'}
-      </section>
-      <section class="cds--tile">
-        <h3 class="cds--heading-03">Share MadhvaNidhi</h3>
-        <p class="cds--body-01">Promotional poster. Opens your device share sheet only when you choose.</p>
-        <div class="wiki-toolbar">
-          <button type="button" class="cds--btn cds--btn--primary" data-promo-share>Share MadhvaNidhi</button>
-          <button type="button" class="cds--btn cds--btn--secondary" data-promo-save>Save promo image</button>
-        </div>
-      </section>`;
-  }
-
-  async function shareOrSave(svg, name, share) {
-    const blob = await svgToPng(svg, { w: 1080, h: svg.includes('height="1350"') ? 1350 : 1080 });
-    if (share) {
-      const file = new File([blob], name, { type: 'image/png' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: 'MadhvaNidhi' });
-        return 'shared';
-      }
-      return 'unsupported';
-    }
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = name; a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    return 'saved';
-  }
-
-  function note(msg) {
-    const el = document.getElementById('knowledge-status');
-    if (el) el.textContent = msg;
   }
 
   /* ---------- Event wiring ---------- */
@@ -379,41 +244,15 @@
     if (e.target.id === 'wiki-search') { wikiState.query = e.target.value; const pos = e.target.selectionStart; renderWiki(); const el = document.getElementById('wiki-search'); el?.focus(); el?.setSelectionRange(pos, pos); }
   });
   notifyRoot?.addEventListener('change', saveNotifyFromDom);
-  achieveRoot?.addEventListener('click', async e => {
-    const t = e.target.closest('button');
-    if (!t) return;
-    if (t.dataset.achieve) { selectedAchievement = t.dataset.achieve; renderAchieve(); return; }
-    if (t.hasAttribute('data-achieve-dismiss')) { selectedAchievement = null; renderAchieve(); return; }
-    if (t.dataset.achieveShare || t.dataset.achieveSave) {
-      const key = t.dataset.achieveShare || t.dataset.achieveSave;
-      const m = earnedList().find(x => x.key === key);
-      if (!m) return;
-      const svg = posterSVG({ label: m.category === 'sandhya' ? 'Sandhyavandana' : m.category === 'gayatri' ? 'Gayatri Japa' : 'Japa', number: m.number, message: m.message, date: 'Demo date' }, 'square');
-      try {
-        const result = await shareOrSave(svg, `madhvanidhi-${key}.png`, Boolean(t.dataset.achieveShare));
-        note(result === 'shared' ? 'Shared.' : result === 'unsupported' ? 'Sharing is not available in this browser; use Save image.' : 'Image saved.');
-      } catch (err) { note('Could not create the image.'); }
-      return;
-    }
-    if (t.hasAttribute('data-promo-share') || t.hasAttribute('data-promo-save')) {
-      try {
-        const result = await shareOrSave(promoSVG('square'), 'madhvanidhi-promo.png', t.hasAttribute('data-promo-share'));
-        note(result === 'shared' ? 'Shared.' : result === 'unsupported' ? 'Sharing is not available in this browser; use Save promo image.' : 'Promo image saved.');
-      } catch (err) { note('Could not create the image.'); }
-    }
-  });
 
   window.madhvaKnowledge = {
     refreshWiki: () => loadWiki().then(renderWiki),
-    refreshNotify: renderNotify,
-    refreshAchieve: () => loadAchieve().then(renderAchieve),
-    posterSVG, promoSVG
+    refreshNotify: renderNotify
   };
 
   // Initial render: wiki loads on first use (tab click or initial render); others on demand.
   document.getElementById('grantha-tab-wiki')?.addEventListener('click', () => window.madhvaKnowledge.refreshWiki());
   if (wikiRoot) window.madhvaKnowledge.refreshWiki().catch(() => { wikiRoot.textContent = 'Wiki data could not be loaded.'; });
   document.getElementById('settings-tab-notifications')?.addEventListener('click', renderNotify);
-  document.getElementById('settings-tab-achievements')?.addEventListener('click', () => window.madhvaKnowledge.refreshAchieve());
   renderNotify();
 })();

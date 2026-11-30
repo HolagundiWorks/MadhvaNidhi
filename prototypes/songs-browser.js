@@ -16,7 +16,16 @@ window.consumeSongsBack = () => {
   function saveFavorites() {
     localStorage.setItem(favoriteKey, JSON.stringify([...favorites]));
     views.forEach(view => view.refresh());
+    window.dispatchEvent(new Event('madhvanidhi-favorites-changed'));
   }
+  // A favourites restore (Settings → Backup) writes storage directly; reload the set and redraw.
+  window.addEventListener('madhvanidhi-favorites-changed', () => {
+    let next;
+    try { next = new Set(JSON.parse(localStorage.getItem(favoriteKey)) || []); } catch { return; }
+    if (next.size === favorites.size && [...next].every(id => favorites.has(id))) return;
+    favorites = next;
+    views.forEach(view => view.refresh());
+  });
   function marker(item) {
     const button = document.createElement('button');
     button.type = 'button';

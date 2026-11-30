@@ -490,21 +490,8 @@
   }
 
   function bindUserVault() {
-    const binding = window.madhvaUserVault?.bindProfile({
-      form: byId('user-form'),
-      fields: byId('user-profile-fields'),
-      editBtn: byId('user-edit-btn'),
-      saveBtn: byId('user-save-btn'),
-      cancelBtn: byId('user-cancel-btn'),
-      status: byId('user-vault-status'),
-      passphrase: byId('user-backup-passphrase'),
-      passphraseConfirm: byId('user-backup-passphrase-confirm'),
-      backupBtn: byId('user-backup-btn'),
-      restoreBtn: byId('user-restore-btn'),
-      fileInput: byId('user-restore-file')
-    });
-    byId('user-form')?.addEventListener('change', syncJapaMantras);
-    binding?.ready?.then(syncJapaMantras);
+    // Profiles moved to Madhva Dvija; Settings → Backup is favourites-backup.js.
+    syncJapaMantras();
     window.madhvaUserVault?.bindLanguageSelect(byId('settings-lang'));
   }
 
