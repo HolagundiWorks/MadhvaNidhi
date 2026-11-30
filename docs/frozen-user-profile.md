@@ -2,6 +2,8 @@
 
 This is the **approved web-mockup contract** for the User profile destination. Layout and field set changes require a new design iteration.
 
+> **Moved to Madhva Dvija (30 November 2026).** Profiles left Madhva Nidhi in the split, and the Settings → Users panel was removed from the Madhva Nidhi mockup (`shell.html` and `menu-pages/pages.html`). The frozen markup is in git at `f76db05` (`prototypes/app-shell/shell.html`, `#settings-panel-users`). The contract below still describes the profile screen for Madhva Dvija. In the Madhva Nidhi mockup, Settings → Backup still holds the profile backup controls, which have no profile to save until Backup is redesigned for favourites.
+
 | Artifact | Path |
 | --- | --- |
 | Canonical UI | `prototypes/app-shell/shell.html` → `#settings-panel-users` (`data-frozen="user-profile"`) |

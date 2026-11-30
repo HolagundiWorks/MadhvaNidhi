@@ -376,8 +376,6 @@ Catalogue-backed namavali reader.</p>
     <section class="page" data-page="settings">
 <div class="cds--tabs cds--tabs--contained"><div class="cds--tab-list" role="tablist" aria-label="Settings" id="settings-tabs">
 <button type="button" class="cds--tabs__nav-link" role="tab" id="settings-tab-ui" aria-selected="true" tabindex="0" aria-controls="settings-panel-ui">UI Settings</button>
-<button type="button" class="cds--tabs__nav-link" role="tab" id="settings-tab-dashboard" aria-selected="false" tabindex="-1" aria-controls="settings-panel-dashboard">Dashboard</button>
-<button type="button" class="cds--tabs__nav-link" role="tab" id="settings-tab-users" aria-selected="false" tabindex="-1" aria-controls="settings-panel-users">Users</button>
 <button type="button" class="cds--tabs__nav-link" role="tab" id="settings-tab-backup" aria-selected="false" tabindex="-1" aria-controls="settings-panel-backup">Backup</button>
 <button type="button" class="cds--tabs__nav-link" role="tab" id="settings-tab-legal" aria-selected="false" tabindex="-1" aria-controls="settings-panel-legal">Legal</button>
 </div></div>
@@ -439,206 +437,6 @@ Catalogue-backed namavali reader.</p>
               <p class="cds--form__helper-text">Applies to preview audio. Android controls device media volume.</p>
             </div>
 </form></div>
-<div class="panel" role="tabpanel" id="settings-panel-dashboard" aria-labelledby="settings-tab-dashboard" hidden><section class="settings-japa-records">
-              <h3>Japa targets · ಜಪ ಗುರಿ</h3>
-              <div data-settings-japa-targets></div>
-              <h3>Dashboard Japa</h3>
-              <div data-settings-japa-slots></div>
-            <h3>Dashboard shortcuts</h3><div data-settings-shortcuts></div></section></div>
-<div class="panel" role="tabpanel" id="settings-panel-users" data-frozen="user-profile" aria-labelledby="settings-tab-users" hidden><form class="cds--form form-masonry" id="user-form" autocomplete="off">
-        <div class="user-profile-view form-masonry__wide" id="user-profile-view" data-profile-view>
-          <div class="form-masonry user-profile-grid">
-            <div class="cds--form-item"><span class="cds--label">Name · ಹೆಸರು</span><p class="cds--body-compact-01 user-profile-view__value" data-view-field="name">—</p></div>
-            <div class="cds--form-item"><span class="cds--label">Gotra · ಗೋತ್ರ</span><p class="cds--body-compact-01 user-profile-view__value" data-view-field="gotra">—</p></div>
-            <div class="cds--form-item"><span class="cds--label">Marital status · ವೈವಾಹಿಕ ಸ್ಥಿತಿ</span><p class="cds--body-compact-01 user-profile-view__value" data-view-field="marital">—</p></div>
-            <div class="cds--form-row form-masonry__wide">
-              <div class="cds--form-item"><span class="cds--label">Rashi · ರಾಶಿ</span><p class="cds--body-compact-01 user-profile-view__value" data-view-field="rashi">—</p></div>
-              <div class="cds--form-item"><span class="cds--label">Nakshatra · ನಕ್ಷತ್ರ</span><p class="cds--body-compact-01 user-profile-view__value" data-view-field="nakshatra">—</p></div>
-            </div>
-            <div class="cds--form-row form-masonry__wide">
-              <div class="cds--form-item"><span class="cds--label">Veda · ವೇದ</span><p class="cds--body-compact-01 user-profile-view__value" data-view-field="veda">—</p></div>
-              <div class="cds--form-item"><span class="cds--label">Matha / Panchanga · ಮಠ</span><p class="cds--body-compact-01 user-profile-view__value" data-view-field="matha">—</p></div>
-            </div>
-            <div class="cds--form-item form-masonry__wide"><span class="cds--label">Japa / diksha mantras · ಜಪ ದೀಕ್ಷಾ ಮಂತ್ರಗಳು</span><p class="cds--body-compact-01 user-profile-view__value" data-view-field="dikshaMantras">—</p></div>
-            <div class="cds--form-item form-masonry__wide">
-              <span class="cds--label">Japa targets · ಜಪ ಗುರಿ</span>
-              <div class="user-profile-view__value" data-view-japa-targets>—</div>
-            </div>
-          </div>
-        </div>
-        <fieldset class="user-profile-fields form-masonry__wide" id="user-profile-fields" hidden>
-        <div class="form-masonry user-profile-grid">
-        <div class="cds--form-item">
-          <label class="cds--label" for="user-name">Name · ಹೆಸರು</label>
-          <div class="cds--text-input-wrapper">
-            <input class="cds--text-input" type="text" name="name" id="user-name" autocomplete="name" placeholder="ಉದಾ. ರಾಮಚಂದ್ರ">
-          </div>
-        </div>
-        <div class="cds--form-item">
-          <label class="cds--label" for="user-gotra">Gotra · ಗೋತ್ರ</label>
-          <div class="cds--select">
-            <select class="cds--select-input" name="gotra" id="user-gotra">
-              <option>ಭಾರದ್ವಾಜ</option>
-              <option>ಕಶ್ಯಪ</option>
-              <option>ವಸಿಷ್ಠ</option>
-              <option>ವಿಶ್ವಾಮಿತ್ರ</option>
-              <option>ಅತ್ರಿ</option>
-              <option>ಗೌತಮ</option>
-              <option>ಜಮದಗ್ನಿ</option>
-            </select>
-          </div>
-        </div>
-        <div class="cds--form-item">
-          <label class="cds--label" for="user-marital">Marital status · ವೈವಾಹಿಕ ಸ್ಥಿತಿ</label>
-          <div class="cds--select">
-            <select class="cds--select-input" name="marital" id="user-marital">
-              <option value="married">Married · ವಿವಾಹಿತ</option>
-              <option value="unmarried">Unmarried · ಅವಿವಾಹಿತ</option>
-            </select>
-          </div>
-        </div>
-        <div class="cds--form-row form-masonry__wide">
-          <div class="cds--form-item">
-            <label class="cds--label" for="user-rashi">Rashi · ರಾಶಿ</label>
-            <div class="cds--select">
-              <select class="cds--select-input" name="rashi" id="user-rashi">
-                <option>ಮೇಷ</option>
-                <option>ವೃಷಭ</option>
-                <option>ಮಿಥುನ</option>
-                <option>ಕರ್ಕಾಟಕ</option>
-                <option>ಸಿಂಹ</option>
-                <option>ಕನ್ಯಾ</option>
-                <option>ತುಲಾ</option>
-                <option>ವೃಶ್ಚಿಕ</option>
-                <option>ಧನು</option>
-                <option>ಮಕರ</option>
-                <option>ಕುಂಭ</option>
-                <option>ಮೀನ</option>
-              </select>
-            </div>
-          </div>
-          <div class="cds--form-item">
-            <label class="cds--label" for="user-nakshatra">Nakshatra · ನಕ್ಷತ್ರ</label>
-            <div class="cds--select">
-              <select class="cds--select-input" name="nakshatra" id="user-nakshatra">
-                <option>ಅಶ್ವಿನಿ</option>
-                <option>ಭರಣಿ</option>
-                <option>ಕೃತ್ತಿಕಾ</option>
-                <option>ರೋಹಿಣಿ</option>
-                <option>ಮೃಗಶಿರ</option>
-                <option>ಆರ್ದ್ರಾ</option>
-                <option>ಪುನರ್ವಸು</option>
-                <option>ಪುಷ್ಯ</option>
-                <option>ಆಶ್ಲೇಷಾ</option>
-                <option>ಮಘಾ</option>
-                <option>ಪೂರ್ವ ಫಲ್ಗುಣಿ</option>
-                <option>ಉತ್ತರ ಫಲ್ಗುಣಿ</option>
-                <option>ಹಸ್ತ</option>
-                <option>ಚಿತ್ರಾ</option>
-                <option>ಸ್ವಾತಿ</option>
-                <option>ವಿಶಾಖಾ</option>
-                <option>ಅನುರಾಧಾ</option>
-                <option>ಜ್ಯೇಷ್ಠ</option>
-                <option>ಮೂಲ</option>
-                <option>ಪೂರ್ವಾಷಾಢಾ</option>
-                <option>ಉತ್ತರಾಷಾಢಾ</option>
-                <option>ಶ್ರವಣ</option>
-                <option>ಧನಿಷ್ಠಾ</option>
-                <option>ಶತಭಿಷಾ</option>
-                <option>ಪೂರ್ವ ಭಾದ್ರಪದಾ</option>
-                <option>ಉತ್ತರ ಭಾದ್ರಪದಾ</option>
-                <option>ರೇವತಿ</option>
-              </select>
-            </div>
-          </div>
-        </div>
-        <div class="cds--form-row form-masonry__wide">
-          <div class="cds--form-item">
-            <label class="cds--label" for="user-veda">Veda · ವೇದ</label>
-            <div class="cds--select">
-              <select class="cds--select-input" name="veda" id="user-veda">
-                <option>Rigveda — Ashvalayana</option>
-                <option>Krishna Yajurveda — Taittiriya</option>
-              </select>
-            </div>
-          </div>
-          <div class="cds--form-item">
-            <label class="cds--label" for="user-matha">Matha / Panchanga · ಮಠ</label>
-            <div class="cds--select">
-              <select class="cds--select-input" name="matha" id="user-matha">
-                <option>Sri Raghavendra Swamy Matha</option>
-                <option>Sri Uttaradi Matha</option>
-                <option>Palimaru</option>
-                <option>Adamaru</option>
-                <option>Pejavara</option>
-              </select>
-            </div>
-          </div>
-        </div>
-        <div class="cds--form-item form-masonry__wide">
-          <div class="cds--list-box__wrapper cds--list-box__wrapper--fluid cds--multi-select__wrapper" data-fluid-multiselect="diksha">
-            <label class="cds--label" id="user-diksha-label" for="user-diksha-field">Japa / diksha mantras · ಜಪ ದೀಕ್ಷಾ ಮಂತ್ರಗಳು</label>
-            <div class="cds--multi-select cds--list-box" data-fluid-box>
-              <div
-                class="cds--list-box__field"
-                id="user-diksha-field"
-                role="combobox"
-                tabindex="0"
-                aria-expanded="false"
-                aria-haspopup="listbox"
-                aria-controls="user-diksha-menu"
-                aria-labelledby="user-diksha-label"
-                data-fluid-trigger
-              >
-                <span class="cds--list-box__label" data-fluid-placeholder>Choose mantras for japa</span>
-                <div class="cds--list-box__selection cds--tag cds--tag--filter cds--tag--high-contrast" data-fluid-count hidden>
-                  <span data-fluid-count-value>0</span>
-                  <span class="cds--visually-hidden">items selected</span>
-                </div>
-                <div class="cds--list-box__menu-icon" aria-hidden="true">
-                  <svg focusable="false" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="16" height="16" viewBox="0 0 16 16"><path d="M8 11L3 6l.7-.7L8 9.6l4.3-4.3.7.7z"></path></svg>
-                </div>
-              </div>
-              <ul class="cds--list-box__menu" id="user-diksha-menu" role="listbox" aria-multiselectable="true" aria-labelledby="user-diksha-label" data-fluid-menu hidden>
-                <li class="cds--list-box__menu-item" role="option" data-value="gayatri"><div class="cds--list-box__menu-item__option"><div class="cds--form-item cds--checkbox-wrapper"><input type="checkbox" class="cds--checkbox" id="diksha-gayatri" name="dikshaMantras" value="gayatri"><label class="cds--checkbox__label" for="diksha-gayatri"><span class="cds--checkbox__label-text">ಗಾಯತ್ರೀ · Gayatri</span></label></div></div></li>
-                <li class="cds--list-box__menu-item" role="option" data-value="narasimha"><div class="cds--list-box__menu-item__option"><div class="cds--form-item cds--checkbox-wrapper"><input type="checkbox" class="cds--checkbox" id="diksha-narasimha" name="dikshaMantras" value="narasimha"><label class="cds--checkbox__label" for="diksha-narasimha"><span class="cds--checkbox__label-text">ನರಸಿಂಹ · Narasimha</span></label></div></div></li>
-                <li class="cds--list-box__menu-item" role="option" data-value="rama"><div class="cds--list-box__menu-item__option"><div class="cds--form-item cds--checkbox-wrapper"><input type="checkbox" class="cds--checkbox" id="diksha-rama" name="dikshaMantras" value="rama"><label class="cds--checkbox__label" for="diksha-rama"><span class="cds--checkbox__label-text">ರಾಮ · Rama</span></label></div></div></li>
-                <li class="cds--list-box__menu-item" role="option" data-value="krishna"><div class="cds--list-box__menu-item__option"><div class="cds--form-item cds--checkbox-wrapper"><input type="checkbox" class="cds--checkbox" id="diksha-krishna" name="dikshaMantras" value="krishna"><label class="cds--checkbox__label" for="diksha-krishna"><span class="cds--checkbox__label-text">ಕೃಷ್ಣ · Krishna</span></label></div></div></li>
-                <li class="cds--list-box__menu-item" role="option" data-value="hanuman"><div class="cds--list-box__menu-item__option"><div class="cds--form-item cds--checkbox-wrapper"><input type="checkbox" class="cds--checkbox" id="diksha-hanuman" name="dikshaMantras" value="hanuman"><label class="cds--checkbox__label" for="diksha-hanuman"><span class="cds--checkbox__label-text">ಹನುಮಾನ್ · Hanuman</span></label></div></div></li>
-                <li class="cds--list-box__menu-item" role="option" data-value="mrityunjaya"><div class="cds--list-box__menu-item__option"><div class="cds--form-item cds--checkbox-wrapper"><input type="checkbox" class="cds--checkbox" id="diksha-mrityunjaya" name="dikshaMantras" value="mrityunjaya"><label class="cds--checkbox__label" for="diksha-mrityunjaya"><span class="cds--checkbox__label-text">ಮೃತ್ಯುಂಜಯ · Mrityunjaya</span></label></div></div></li>
-                <li class="cds--list-box__menu-item" role="option" data-value="venkatesha"><div class="cds--list-box__menu-item__option"><div class="cds--form-item cds--checkbox-wrapper"><input type="checkbox" class="cds--checkbox" id="diksha-venkatesha" name="dikshaMantras" value="venkatesha"><label class="cds--checkbox__label" for="diksha-venkatesha"><span class="cds--checkbox__label-text">ವೆಂಕಟೇಶ · Venkatesha</span></label></div></div></li>
-                <li class="cds--list-box__menu-item" role="option" data-value="raghavendra"><div class="cds--list-box__menu-item__option"><div class="cds--form-item cds--checkbox-wrapper"><input type="checkbox" class="cds--checkbox" id="diksha-raghavendra" name="dikshaMantras" value="raghavendra"><label class="cds--checkbox__label" for="diksha-raghavendra"><span class="cds--checkbox__label-text">ರಾಘವೇಂದ್ರ · Raghavendra</span></label></div></div></li>
-                <li class="cds--list-box__menu-item" role="option" data-value="sudarshana"><div class="cds--list-box__menu-item__option"><div class="cds--form-item cds--checkbox-wrapper"><input type="checkbox" class="cds--checkbox" id="diksha-sudarshana" name="dikshaMantras" value="sudarshana"><label class="cds--checkbox__label" for="diksha-sudarshana"><span class="cds--checkbox__label-text">ಸುದರ್ಶನ · Sudarshana</span></label></div></div></li>
-                <li class="cds--list-box__menu-item" role="option" data-value="hayagriva"><div class="cds--list-box__menu-item__option"><div class="cds--form-item cds--checkbox-wrapper"><input type="checkbox" class="cds--checkbox" id="diksha-hayagriva" name="dikshaMantras" value="hayagriva"><label class="cds--checkbox__label" for="diksha-hayagriva"><span class="cds--checkbox__label-text">ಹಯಗ್ರೀವ · Hayagriva</span></label></div></div></li>
-              </ul>
-            </div>
-            <div class="cds--form__helper-text" id="user-diksha-help">Fluid multi-select · selected mantras unlock japa</div>
-          </div>
-        </div>
-        <div class="cds--form-item form-masonry__wide" data-japa-targets-block>
-          <span class="cds--label" id="user-japa-targets-label">Japa targets · ಜಪ ಗುರಿ</span>
-          <div class="cds--data-table-container">
-            <table class="cds--data-table cds--data-table--sm" aria-labelledby="user-japa-targets-label">
-              <thead>
-                <tr>
-                  <th scope="col">Japa · ಜಪ</th>
-                  <th scope="col">Daily · ದೈನಂದಿನ</th>
-                  <th scope="col">Sankalpa · ಸಂಕಲ್ಪ</th>
-                </tr>
-              </thead>
-              <tbody data-japa-targets-body></tbody>
-            </table>
-          </div>
-          <div class="cds--form__helper-text">Daily: 11 · 101 · 1,001 · 5,001 · Sankalpa: Auto · 5,001 · 10,001 · 50,001 · 1,00,001 · 10,00,001</div>
-        </div>
-        </div>
-        </fieldset>
-        <div class="cds--btn-set form-masonry__wide user-profile-actions" role="group" aria-label="Profile edit actions">
-          <button type="button" class="cds--btn cds--btn--tertiary" id="user-edit-btn">Edit</button>
-          <button type="button" class="cds--btn cds--btn--primary" id="user-save-btn" hidden>Save</button>
-          <button type="button" class="cds--btn cds--btn--ghost" id="user-cancel-btn" hidden>Cancel</button>
-        </div>
-      </form></div>
 <div class="panel" role="tabpanel" id="settings-panel-backup" aria-labelledby="settings-tab-backup" hidden><p class="cds--form__helper-text">Passphrase protects the portable file. Local copy stays AES-GCM encrypted on device.</p>
               <form class="cds--form" id="user-vault-form" autocomplete="off" onsubmit="return false;">
                 <div class="cds--form-item">
@@ -713,11 +511,11 @@ Catalogue-backed namavali reader.</p>
 <script src="../songs-browser.js?v=favorites"></script>
 <script src="../sangeeta-tabs.js"></script>
 <script src="../grantha-tabs.js"></script>
-<script src="../settings-tabs.js?v=settings-panchanga-5"></script>
+<script src="../settings-tabs.js?v=settings-split-6"></script>
 <script src="../user-vault.js"></script>
 <script src="../practice-day.js"></script>
 <script src="../japa-session.js"></script>
-<script src="./pages.js?v=portrait-1"></script>
+<script src="./pages.js?v=settings-split-2"></script>
 <script src="../reader-text-size.js"></script>
 </body>
 </html>

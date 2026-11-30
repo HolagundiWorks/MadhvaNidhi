@@ -24,7 +24,7 @@ Primary live preview entry: `prototypes/app-shell/` (studio chrome + `shell.html
 Related previews / freezes:
 
 - `prototypes/panchanga/` — **frozen** Panchanga (`docs/frozen-panchanga-shell.md`)
-- `prototypes/app-shell/` `#view-user` — **frozen** User (`docs/frozen-user-profile.md`)
+- User profile — **frozen** contract (`docs/frozen-user-profile.md`); moved to Madhva Dvija in the split. Its Settings → Users panel is no longer in the Madhva Nidhi mockup (last present in `f76db05`).
 - Nitya tabs — **frozen** Sandhya / Japa (`docs/frozen-nitya-sandhya.md`, `docs/frozen-nitya-japa.md`) plus **ನಿತ್ಯ ಪಾರಾಯಣ** tab; **Puja** is a standalone rail destination (`docs/frozen-nitya-puja.md`)
 - `prototypes/menu-pages/` — hub / child destination mockups (parity)
 
@@ -94,7 +94,7 @@ Verify against the dated notes before changing these; the detailed contracts liv
 - **Content lists:** Stotra, Suktas, Mantras, Namavali and Songs are searchable title lists; selecting a title opens the landscape reader directly. Puja keeps its guided procedure selector and section picker.
 - **Bhakti Sangeeta:** tabs for Dasara Padagalu, Suladhi, Ugabhoga and Favorites (Playlists removed; old links redirect to Favorites). Favorites are profile-scoped and included in encrypted profile backups.
 - **Dashboard:** full-width peer tiles; dashboard progress dialogs are read-only; no tile count mutation. Numeric Japa tiles show Daily / Sankalpa / Cumulative; completion is per mantra.
-- **Settings:** UI Settings, Backup, Legal (Dashboard and Users moved to Madhva Dvija in the split). UI Settings holds Light/Dark, Language, the **Panchanga Parampara** picker (shared `PanchangaTraditions` list, including Sri Sringeri Sharada Peetham; its hint says whether daily values come from the official page, the Panchanga API or local calculation) and Keep screen on. Veda Shakha is a practice setting and lives in Madhva Dvija. In the mockup the picker is in `#settings-panel-ui`, after Language; the frozen Users panel keeps its own Matha field.
+- **Settings:** UI Settings, Backup, Legal (Dashboard and Users moved to Madhva Dvija in the split). UI Settings holds Light/Dark, Language, the **Panchanga Parampara** picker (shared `PanchangaTraditions` list, including Sri Sringeri Sharada Peetham; its hint says whether daily values come from the official page, the Panchanga API or local calculation) and Keep screen on. Veda Shakha is a practice setting and lives in Madhva Dvija. The mockup matches: Settings tabs UI Settings, Backup, Legal, Notifications and Achievements, with the picker in `#settings-panel-ui` after Language.
 - **Panchanga:** the field labelled "Nakshatra pāda" is intentional (user-confirmed). Local nakshatra/rashi/Yoga/Karana are estimates and must stay labelled as such.
 - **Samskruti:** Rangavalli (offline gallery, original PNGs), Naivedya recipes (five offline Kannada cards with source links).
 - **Backups:** Android uses passphrase-protected `.mnprofiles`; keep the AES-GCM vault and existing backup formats readable.

@@ -135,10 +135,8 @@
       id = 'grantha';
     }
     if (sangeetaIds.includes(id)) { selectSangeetaTab(id); id = 'sangeeta'; }
-    if (id === 'user') {
-      window.selectSettingsTab('users');
-      id = 'settings';
-    }
+    // The Users settings tab moved to Madhva Dvija; old 'user' links open Settings.
+    if (id === 'user') id = 'settings';
     const nityaChild = nityaTabs.has(id) ? id : null;
     const viewId = nityaChild ? 'nityakarma' : id;
     if (!titles[viewId] && !titles[id]) return;

@@ -444,10 +444,8 @@
       id = 'sangeeta';
       child = undefined;
     }
-    if (id === 'user') {
-      window.selectSettingsTab('users');
-      id = 'settings';
-    }
+    // The Users settings tab moved to Madhva Dvija; old 'user' links open Settings.
+    if (id === 'user') id = 'settings';
     if (id === 'nityakarma' && child === 'puja') {
       navigate('puja');
       return;
